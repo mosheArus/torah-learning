@@ -1,0 +1,22 @@
+{
+  "name": "torah-learning",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "concurrently -k -n server,web -c yellow,green \"pnpm --filter server dev\" \"pnpm --filter web dev\"",
+    "build": "pnpm --filter web build",
+    "serve": "pnpm run build && pnpm --filter server start",
+    "test": "node --test \"tests/*.test.js\" && pnpm --filter web test",
+    "check": "node --test tests/compile.test.js",
+    "validate:links": "node scripts/validate-links.mjs",
+    "storybook": "pnpm --filter design-system dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "jsdom": "^30.0.1"
+  }
+}

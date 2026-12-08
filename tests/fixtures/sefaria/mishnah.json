@@ -1,0 +1,114 @@
+{
+  "index": {
+    "title": "Mishnah Berakhot",
+    "categories": [
+      "Mishnah",
+      "Seder Zeraim"
+    ],
+    "schema": {
+      "nodeType": "JaggedArrayNode",
+      "depth": 2,
+      "addressTypes": [
+        "Perek",
+        "Mishnah"
+      ],
+      "sectionNames": [
+        "Chapter",
+        "Mishnah"
+      ],
+      "match_templates": [
+        {
+          "term_slugs": [
+            "mishnah",
+            "berakhot"
+          ]
+        },
+        {
+          "term_slugs": [
+            "berakhot"
+          ]
+        },
+        {
+          "term_slugs": [
+            "tractate",
+            "berakhot"
+          ]
+        }
+      ],
+      "lengths": [
+        9,
+        57
+      ],
+      "titles": [
+        {
+          "text": "M. Berakhot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishna Berakhot",
+          "lang": "en"
+        },
+        {
+          "text": "M Berakhot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishna Berachot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishnah Brachot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishna Brachot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishnah Berachot",
+          "lang": "en"
+        },
+        {
+          "text": "Mishnah Ber.",
+          "lang": "en"
+        },
+        {
+          "text": "Mishnah B’rakhoth",
+          "lang": "en"
+        },
+        {
+          "text": "משנה ברכות",
+          "lang": "he",
+          "primary": true
+        },
+        {
+          "text": "Mishnah Berakhot",
+          "lang": "en",
+          "primary": true
+        }
+      ],
+      "key": "Mishnah Berakhot"
+    }
+  },
+  "shape": [
+    {
+      "section": "Seder Zeraim",
+      "heTitle": "משנה ברכות",
+      "title": "Mishnah Berakhot",
+      "length": 9,
+      "chapters": [
+        5,
+        8,
+        6,
+        7,
+        5,
+        8,
+        5,
+        8,
+        5
+      ],
+      "book": "Mishnah Berakhot",
+      "heBook": "משנה ברכות"
+    }
+  ]
+}

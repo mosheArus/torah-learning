@@ -1,0 +1,338 @@
+/* Copied from apps/web/src/globals.css on 2026-09-06. Edit freely; port back when decided.
+
+   Two palettes live here, switched by data-palette on <html> (Storybook toolbar):
+     sepia — the current app palette: one warm ink/amber family in both themes.
+     ink   — the proposed redesign: warm paper + cool blue-black ink (tekhelet),
+             gold reserved for progress and the streak, green for "done".
+   Both palettes have a light and a dark theme (data-theme). */
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* `static` so every scale is emitted even when no utility references it —
+   otherwise Tailwind v4 drops unused --color-* vars and var() lookups go blank. */
+@theme static {
+  --font-sans: "Heebo", "Assistant", -apple-system, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+  /* ===== sepia (current) ===== */
+
+  /* Neutral scale — parchment (light end) to ink (dark end) */
+  --color-ink-50: #faf7f2;
+  --color-ink-100: #f3ede3;
+  --color-ink-200: #e8dfd2;
+  --color-ink-300: #d6c8b4;
+  --color-ink-400: #b8a68d;
+  --color-ink-500: #8a7a68;
+  --color-ink-600: #6b5d4d;
+  --color-ink-700: #4d4235;
+  --color-ink-800: #322a21;
+  --color-ink-900: #1d1813;
+  --color-ink-950: #14110d;
+
+  /* Accent scale — the single amber used for interactive/focus states */
+  --color-amber-50: #fdf3e9;
+  --color-amber-100: #f9e2c8;
+  --color-amber-200: #f0c290;
+  --color-amber-300: #e6a25a;
+  --color-amber-400: #d98c4a;
+  --color-amber-500: #a8632f;
+  --color-amber-600: #8a4f25;
+  --color-amber-700: #6b3d1d;
+  --color-amber-800: #4a2a14;
+  --color-amber-900: #2c190c;
+  --color-amber-950: #1a0f07;
+
+  /* ===== ink (proposed) ===== */
+
+  /* Paper → night. Warm at the light end, cool blue-grey at the dark end,
+     so light mode is paper and dark mode is a lamplit room, not a brown cave. */
+  --color-sefer-50: #fffdf9;
+  --color-sefer-100: #f6f3ec;
+  --color-sefer-200: #ece7dc;
+  --color-sefer-300: #e4dfd3;
+  --color-sefer-400: #c9c3b6;
+  --color-sefer-500: #9aa0ae;
+  --color-sefer-600: #5c6270;
+  --color-sefer-700: #2a3345;
+  --color-sefer-800: #1f2839;
+  --color-sefer-900: #171e2d;
+  --color-sefer-950: #0f1420;
+
+  /* Tekhelet — the ink. Buttons, links, active nav, the sidebar. */
+  --color-tekhelet-50: #eef3f9;
+  --color-tekhelet-100: #dce6f2;
+  --color-tekhelet-200: #b9cce3;
+  --color-tekhelet-300: #8faed1;
+  --color-tekhelet-400: #6a90b8;
+  --color-tekhelet-500: #3e6491;
+  --color-tekhelet-600: #24466f;
+  --color-tekhelet-700: #1c3656;
+  --color-tekhelet-800: #17263d;
+  --color-tekhelet-900: #111b2c;
+  --color-tekhelet-950: #0b101a;
+
+  /* Gold — progress, streak, warning. Real chroma so it can carry emphasis. */
+  --color-gold-50: #fbf4e4;
+  --color-gold-100: #f5e4bd;
+  --color-gold-200: #ebcb84;
+  --color-gold-300: #e0b45c;
+  --color-gold-400: #d9a648;
+  --color-gold-500: #c08a2e;
+  --color-gold-600: #9c6f22;
+  --color-gold-700: #7a561b;
+  --color-gold-800: #573d13;
+  --color-gold-900: #35250b;
+  --color-gold-950: #1f1506;
+
+  /* Status scales — shared by both palettes */
+  --color-red-400: #e08072;
+  --color-red-500: #b23b30;
+  --color-red-600: #8f2e25;
+
+  --color-green-400: #8fae7c;
+  --color-green-500: #4f7a4a;
+  --color-green-600: #3d5f39;
+}
+
+/* ---------- Semantic mapping onto HeroUI's variable contract ----------
+   Unlayered so these win over HeroUI's @layer base definitions; theme.ts
+   always stamps an explicit data-theme. */
+
+/* ===== sepia · light ===== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: var(--color-ink-50);
+  --foreground: var(--color-ink-950);
+
+  --surface: #ffffff;
+  --surface-foreground: var(--color-ink-950);
+  --surface-secondary: var(--color-ink-100);
+  --surface-secondary-foreground: var(--color-ink-950);
+  --surface-tertiary: var(--color-ink-200);
+  --surface-tertiary-foreground: var(--color-ink-950);
+
+  --overlay: #ffffff;
+  --overlay-foreground: var(--color-ink-950);
+
+  --muted: var(--color-ink-500);
+  --default: var(--color-ink-200);
+  --default-foreground: var(--color-ink-950);
+
+  --accent: var(--color-amber-500);
+  --accent-foreground: var(--color-amber-50);
+
+  --field-background: #ffffff;
+  --field-foreground: var(--color-ink-950);
+  --field-placeholder: var(--color-ink-400);
+
+  --danger: var(--color-red-500);
+  --danger-foreground: #ffffff;
+  --success: var(--color-green-500);
+  --success-foreground: #ffffff;
+  --warning: var(--color-amber-400);
+  --warning-foreground: var(--color-amber-950);
+
+  --border: var(--color-ink-200);
+  --separator: var(--color-ink-100);
+  --focus: var(--color-amber-500);
+  --link: var(--color-ink-950);
+
+  --radius: 0.625rem;
+
+  /* App tokens: the ember of the learning. */
+  --flame: var(--color-amber-500);
+  --progress-fill: var(--color-amber-500);
+  --progress-track: var(--color-ink-200);
+  --done: var(--color-amber-600);
+  --ink-dim: var(--color-ink-500);
+
+  /* The sidebar and player dock stay dark in BOTH themes — identity choice. */
+  --sidebar-bg: var(--color-ink-900);
+  --sidebar-fg: var(--color-ink-100);
+  --sidebar-fg-dim: var(--color-ink-400);
+  --sidebar-active: var(--color-ink-800);
+  --sidebar-border: var(--color-ink-800);
+  --sidebar-tint: 243, 237, 227;
+}
+
+/* ===== sepia · dark ===== */
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --background: var(--color-ink-950);
+  --foreground: var(--color-ink-100);
+
+  --surface: var(--color-ink-900);
+  --surface-foreground: var(--color-ink-100);
+  --surface-secondary: var(--color-ink-800);
+  --surface-secondary-foreground: var(--color-ink-100);
+  --surface-tertiary: var(--color-ink-700);
+  --surface-tertiary-foreground: var(--color-ink-100);
+
+  --overlay: var(--color-ink-800);
+  --overlay-foreground: var(--color-ink-100);
+
+  --muted: var(--color-ink-400);
+  --default: var(--color-ink-800);
+  --default-foreground: var(--color-ink-100);
+
+  --accent: var(--color-amber-400);
+  --accent-foreground: var(--color-amber-950);
+
+  --field-background: var(--color-ink-900);
+  --field-foreground: var(--color-ink-100);
+  --field-placeholder: var(--color-ink-500);
+
+  --danger: var(--color-red-400);
+  --danger-foreground: var(--color-ink-950);
+  --success: var(--color-green-400);
+  --success-foreground: var(--color-ink-950);
+  --warning: var(--color-amber-300);
+  --warning-foreground: var(--color-ink-950);
+
+  --border: var(--color-ink-800);
+  --separator: var(--color-ink-900);
+  --focus: var(--color-amber-400);
+  --link: var(--color-ink-100);
+
+  --flame: var(--color-amber-400);
+  --progress-fill: var(--color-amber-400);
+  --progress-track: var(--color-ink-800);
+  --done: var(--color-amber-300);
+  --ink-dim: var(--color-ink-400);
+
+  --sidebar-bg: var(--color-ink-950);
+  --sidebar-fg: var(--color-ink-100);
+  --sidebar-fg-dim: var(--color-ink-400);
+  --sidebar-active: var(--color-ink-800);
+  --sidebar-border: var(--color-ink-800);
+  --sidebar-tint: 243, 237, 227;
+}
+
+/* ===== ink · light — paper page, blue-black ink, gold progress ===== */
+[data-palette="ink"],
+[data-palette="ink"][data-theme="light"] {
+  color-scheme: light;
+
+  --background: var(--color-sefer-100);
+  --foreground: var(--color-tekhelet-900);
+
+  --surface: var(--color-sefer-50);
+  --surface-foreground: var(--color-tekhelet-900);
+  --surface-secondary: var(--color-sefer-200);
+  --surface-secondary-foreground: var(--color-tekhelet-900);
+  --surface-tertiary: var(--color-sefer-300);
+  --surface-tertiary-foreground: var(--color-tekhelet-900);
+
+  --overlay: var(--color-sefer-50);
+  --overlay-foreground: var(--color-tekhelet-900);
+
+  --muted: var(--color-sefer-600);
+  --default: var(--color-sefer-200);
+  --default-foreground: var(--color-tekhelet-900);
+
+  --accent: var(--color-tekhelet-600);
+  --accent-foreground: var(--color-sefer-50);
+
+  --field-background: var(--color-sefer-50);
+  --field-foreground: var(--color-tekhelet-900);
+  --field-placeholder: var(--color-sefer-400);
+
+  --danger: var(--color-red-500);
+  --danger-foreground: #ffffff;
+  --success: var(--color-green-500);
+  --success-foreground: #ffffff;
+  --warning: var(--color-gold-500);
+  --warning-foreground: var(--color-gold-950);
+
+  --border: var(--color-sefer-300);
+  --separator: var(--color-sefer-200);
+  --focus: var(--color-tekhelet-500);
+  --link: var(--color-tekhelet-600);
+
+  --flame: var(--color-gold-500);
+  --progress-fill: var(--color-gold-500);
+  --progress-track: var(--color-sefer-300);
+  --done: var(--color-green-500);
+  --ink-dim: var(--color-sefer-600);
+
+  /* A deep-blue book cover, not a black admin column. */
+  --sidebar-bg: var(--color-tekhelet-800);
+  --sidebar-fg: var(--color-sefer-100);
+  --sidebar-fg-dim: var(--color-tekhelet-300);
+  --sidebar-active: var(--color-tekhelet-700);
+  --sidebar-border: var(--color-tekhelet-700);
+  --sidebar-tint: 246, 243, 236;
+}
+
+/* ===== ink · dark — a lamplit room: cool night ground, warm paper text ===== */
+[data-palette="ink"][data-theme="dark"],
+[data-palette="ink"] .dark {
+  color-scheme: dark;
+
+  --background: var(--color-sefer-950);
+  --foreground: var(--color-sefer-200);
+
+  --surface: var(--color-sefer-900);
+  --surface-foreground: var(--color-sefer-200);
+  --surface-secondary: var(--color-sefer-800);
+  --surface-secondary-foreground: var(--color-sefer-200);
+  --surface-tertiary: var(--color-sefer-700);
+  --surface-tertiary-foreground: var(--color-sefer-200);
+
+  --overlay: var(--color-sefer-800);
+  --overlay-foreground: var(--color-sefer-200);
+
+  --muted: var(--color-sefer-500);
+  --default: var(--color-sefer-800);
+  --default-foreground: var(--color-sefer-200);
+
+  --accent: var(--color-tekhelet-300);
+  --accent-foreground: var(--color-tekhelet-950);
+
+  --field-background: var(--color-sefer-900);
+  --field-foreground: var(--color-sefer-200);
+  --field-placeholder: var(--color-sefer-600);
+
+  --danger: var(--color-red-400);
+  --danger-foreground: var(--color-sefer-950);
+  --success: var(--color-green-400);
+  --success-foreground: var(--color-sefer-950);
+  --warning: var(--color-gold-400);
+  --warning-foreground: var(--color-sefer-950);
+
+  --border: var(--color-sefer-700);
+  --separator: var(--color-sefer-800);
+  --focus: var(--color-tekhelet-300);
+  --link: var(--color-tekhelet-300);
+
+  --flame: var(--color-gold-400);
+  --progress-fill: var(--color-gold-400);
+  --progress-track: var(--color-sefer-700);
+  --done: var(--color-green-400);
+  --ink-dim: var(--color-sefer-500);
+
+  /* Darker than the page so the column reads as a column. */
+  --sidebar-bg: var(--color-tekhelet-950);
+  --sidebar-fg: var(--color-sefer-200);
+  --sidebar-fg-dim: var(--color-sefer-500);
+  --sidebar-active: var(--color-tekhelet-800);
+  --sidebar-border: var(--color-sefer-800);
+  --sidebar-tint: 236, 231, 220;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}

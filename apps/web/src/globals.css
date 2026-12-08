@@ -1,0 +1,702 @@
+/* Tailwind CSS v4 — must be first, then HeroUI styles. */
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Keep the navigation available without consuming the reading area on a phone.
+   Nav buttons retain their accessible names and tooltips when labels collapse. */
+@media (max-width: 700px) {
+  .app-sidebar { width: 64px; padding-inline: 6px; }
+  .app-sidebar .sidebar-label, .app-sidebar .sidebar-brand-copy { display: none; }
+  .app-sidebar nav > button { justify-content: center; padding-inline: 8px; }
+}
+
+/* ---------- The palette (redesigned 2026-09-06, "ink") ----------
+   Warm paper and cool blue-black ink. `sefer` is the neutral — parchment at
+   the light end, a cool blue-grey night at the dark end — so light mode is a
+   printed page and dark mode is a lamplit room, not a brown cave. `tekhelet`
+   is the ink itself: links, buttons, the active nav, the sidebar's book cover.
+   `gold` is reserved for progress and the streak, `green` for "done".
+   One palette in both themes; only the semantic mapping below flips.
+   Registered in @theme so every scale is also a Tailwind utility
+   (bg-sefer-900, text-tekhelet-500, …), with `static` so the vars are emitted
+   even when no utility references them — otherwise Tailwind v4 drops unused
+   --color-* and the var() lookups below go blank. */
+@theme static {
+  --font-sans: "Heebo", "Assistant", -apple-system, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  /* Headings only — a Hebrew serif, so a title reads as a title on a page. */
+  --font-display: "Frank Ruhl Libre", "David Libre", serif;
+
+  /* Paper → night. Warm at the light end, cool blue-grey at the dark end. */
+  --color-sefer-50: #fffdf9;
+  --color-sefer-100: #f6f3ec;
+  --color-sefer-200: #ece7dc;
+  --color-sefer-300: #e4dfd3;
+  --color-sefer-400: #c9c3b6;
+  --color-sefer-500: #9aa0ae;
+  --color-sefer-600: #5c6270;
+  --color-sefer-700: #2a3345;
+  --color-sefer-800: #1f2839;
+  --color-sefer-900: #171e2d;
+  --color-sefer-950: #0f1420;
+
+  /* Tekhelet — the ink. Buttons, links, active nav, the sidebar. */
+  --color-tekhelet-50: #eef3f9;
+  --color-tekhelet-100: #dce6f2;
+  --color-tekhelet-200: #b9cce3;
+  --color-tekhelet-300: #8faed1;
+  --color-tekhelet-400: #6a90b8;
+  --color-tekhelet-500: #3e6491;
+  --color-tekhelet-600: #24466f;
+  --color-tekhelet-700: #1c3656;
+  --color-tekhelet-800: #17263d;
+  --color-tekhelet-900: #111b2c;
+  --color-tekhelet-950: #0b101a;
+
+  /* Gold — progress, streak, warning. Real chroma so it can carry emphasis. */
+  --color-gold-50: #fbf4e4;
+  --color-gold-100: #f5e4bd;
+  --color-gold-200: #ebcb84;
+  --color-gold-300: #e0b45c;
+  --color-gold-400: #d9a648;
+  --color-gold-500: #c08a2e;
+  --color-gold-600: #9c6f22;
+  --color-gold-700: #7a561b;
+  --color-gold-800: #573d13;
+  --color-gold-900: #35250b;
+  --color-gold-950: #1f1506;
+
+  /* Status scales — shared by both themes */
+  --color-red-400: #e08072;
+  --color-red-500: #b23b30;
+  --color-red-600: #8f2e25;
+
+  --color-green-400: #8fae7c;
+  --color-green-500: #4f7a4a;
+  --color-green-600: #3d5f39;
+}
+
+/* ---------- Semantic mapping onto HeroUI's variable contract ----------
+   Light = a paper page with blue-black ink and gold progress.
+   Dark  = a lamplit room: cool night ground, warm paper text.
+   Unlayered so these win over HeroUI's @layer base definitions; theme.ts
+   always stamps an explicit data-theme. */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: var(--color-sefer-100);
+  --foreground: var(--color-tekhelet-900);
+
+  --surface: var(--color-sefer-50);
+  --surface-foreground: var(--color-tekhelet-900);
+  --surface-secondary: var(--color-sefer-200);
+  --surface-secondary-foreground: var(--color-tekhelet-900);
+  --surface-tertiary: var(--color-sefer-300);
+  --surface-tertiary-foreground: var(--color-tekhelet-900);
+
+  --overlay: var(--color-sefer-50);
+  --overlay-foreground: var(--color-tekhelet-900);
+
+  --muted: var(--color-sefer-600);
+  --default: var(--color-sefer-200);
+  --default-foreground: var(--color-tekhelet-900);
+
+  --accent: var(--color-tekhelet-600);
+  --accent-foreground: var(--color-sefer-50);
+
+  --field-background: var(--color-sefer-50);
+  --field-foreground: var(--color-tekhelet-900);
+  --field-placeholder: var(--color-sefer-400);
+
+  --danger: var(--color-red-500);
+  --danger-foreground: #ffffff;
+  --success: var(--color-green-500);
+  --success-foreground: #ffffff;
+  --warning: var(--color-gold-500);
+  --warning-foreground: var(--color-gold-950);
+
+  --border: var(--color-sefer-300);
+  --separator: var(--color-sefer-200);
+  --focus: var(--color-tekhelet-500);
+  --link: var(--color-tekhelet-600);
+
+  --radius: 0.625rem;
+
+  /* App tokens: gold carries progress, green says done. */
+  --flame: var(--color-gold-500);
+  --progress-fill: var(--color-gold-500);
+  --progress-track: var(--color-sefer-300);
+  --done: var(--color-green-500);
+  --ink-dim: var(--color-sefer-600);
+
+  /* The sidebar and player dock stay dark in BOTH themes — identity choice.
+     A deep-blue book cover, not a black admin column. */
+  --sidebar-bg: var(--color-tekhelet-800);
+  --sidebar-fg: var(--color-sefer-100);
+  --sidebar-fg-dim: var(--color-tekhelet-300);
+  --sidebar-active: var(--color-tekhelet-700);
+  --sidebar-border: var(--color-tekhelet-700);
+  --sidebar-tint: 246, 243, 236;
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --background: var(--color-sefer-950);
+  --foreground: var(--color-sefer-200);
+
+  --surface: var(--color-sefer-900);
+  --surface-foreground: var(--color-sefer-200);
+  --surface-secondary: var(--color-sefer-800);
+  --surface-secondary-foreground: var(--color-sefer-200);
+  --surface-tertiary: var(--color-sefer-700);
+  --surface-tertiary-foreground: var(--color-sefer-200);
+
+  --overlay: var(--color-sefer-800);
+  --overlay-foreground: var(--color-sefer-200);
+
+  --muted: var(--color-sefer-500);
+  --default: var(--color-sefer-800);
+  --default-foreground: var(--color-sefer-200);
+
+  --accent: var(--color-tekhelet-300);
+  --accent-foreground: var(--color-tekhelet-950);
+
+  --field-background: var(--color-sefer-900);
+  --field-foreground: var(--color-sefer-200);
+  --field-placeholder: var(--color-sefer-600);
+
+  --danger: var(--color-red-400);
+  --danger-foreground: var(--color-sefer-950);
+  --success: var(--color-green-400);
+  --success-foreground: var(--color-sefer-950);
+  --warning: var(--color-gold-400);
+  --warning-foreground: var(--color-sefer-950);
+
+  --border: var(--color-sefer-700);
+  --separator: var(--color-sefer-800);
+  --focus: var(--color-tekhelet-300);
+  --link: var(--color-tekhelet-300);
+
+  --radius: 0.625rem;
+
+  /* Same gold, lifted for dark contrast — not a different accent family. */
+  --flame: var(--color-gold-400);
+  --progress-fill: var(--color-gold-400);
+  --progress-track: var(--color-sefer-700);
+  --done: var(--color-green-400);
+  --ink-dim: var(--color-sefer-500);
+
+  /* Darker than the page so the column reads as a column. */
+  --sidebar-bg: var(--color-tekhelet-950);
+  --sidebar-fg: var(--color-sefer-200);
+  --sidebar-fg-dim: var(--color-sefer-500);
+  --sidebar-active: var(--color-tekhelet-800);
+  --sidebar-border: var(--color-sefer-800);
+  --sidebar-tint: 236, 231, 220;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ---------- My Voice ----------
+   A quieter paper-with-margin language for personal writing. It deliberately
+   avoids score rings, streaks and gamified charts: the content and its history
+   are the visual centre. */
+.voice-home-card,
+.voice-direction-card,
+.voice-panel,
+.voice-entry-card,
+.voice-question-detail {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+.voice-home-card { border-inline-start: 4px solid var(--progress-fill); }
+.voice-snapshot {
+  display: flex;
+  gap: .75rem;
+  min-height: 76px;
+  align-items: flex-start;
+  border-radius: .7rem;
+  background: var(--surface-secondary);
+  padding: .8rem;
+}
+.voice-snapshot__icon,
+.voice-path-card__icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+}
+.voice-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  flex: 0 0 auto;
+  border-radius: .55rem;
+  border: 1px solid var(--border);
+  padding: .5rem .7rem;
+  font-size: 13px;
+  color: var(--link);
+}
+.voice-link-button:hover { background: var(--surface-secondary); }
+.voice-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--progress-fill) 10%, transparent), transparent 36%),
+    var(--surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.voice-tabs {
+  display: flex;
+  gap: .25rem;
+  margin-top: 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--separator);
+}
+.voice-tabs button {
+  flex: 0 0 auto;
+  border-bottom: 2px solid transparent;
+  padding: .75rem .85rem;
+  font-size: 13px;
+  color: var(--muted);
+}
+.voice-tabs button:hover { color: var(--foreground); }
+.voice-tabs button[aria-current="page"] {
+  border-bottom-color: var(--progress-fill);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.voice-direction-card,
+.voice-panel,
+.voice-entry-card,
+.voice-question-detail {
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+  padding: 1rem;
+}
+.voice-path-card {
+  display: flex;
+  min-height: 96px;
+  align-items: center;
+  gap: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  background: var(--surface);
+  padding: 1rem;
+  text-align: start;
+  transition: border-color .15s, transform .15s;
+}
+.voice-path-card:hover { border-color: var(--progress-fill); transform: translateY(-1px); }
+.voice-empty {
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  align-content: center;
+  gap: .8rem;
+  border: 1px dashed var(--border);
+  border-radius: .85rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+.voice-empty > button { color: var(--accent-foreground); }
+.voice-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: .2rem .55rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.voice-tag--soft { background: var(--surface-secondary); color: var(--muted); }
+.voice-icon-button {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: .4rem;
+  color: var(--muted);
+}
+.voice-icon-button:hover { background: var(--surface-secondary); color: var(--foreground); }
+.voice-prompt-chip,
+.voice-check-chip {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: .35rem .65rem;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.voice-prompt-chip:hover { border-color: var(--progress-fill); color: var(--foreground); }
+.voice-check-chip:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--foreground); }
+.voice-check-chip input { accent-color: var(--accent); }
+.voice-source-separation {
+  display: grid;
+  gap: .75rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--progress-fill);
+  border-radius: .7rem;
+  background: var(--surface-secondary);
+  padding: 1rem;
+}
+.voice-question-card {
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+  padding: 1rem;
+  text-align: start;
+}
+.voice-question-card:hover { border-color: var(--progress-fill); }
+.voice-version-dot {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  color: var(--muted);
+  font-size: 11px;
+}
+.voice-timeline { margin-inline-start: .5rem; border-inline-start: 1px solid var(--border); }
+.voice-timeline li { position: relative; padding-inline-start: 1.25rem; }
+.voice-timeline__dot {
+  position: absolute;
+  inset-inline-start: -5px;
+  top: .35rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--progress-fill);
+  box-shadow: 0 0 0 4px var(--background);
+}
+.voice-dialog-backdrop {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-tekhelet-950) 65%, transparent);
+  padding: 1rem;
+}
+.voice-dialog {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+@media (min-width: 768px) {
+  .voice-source-separation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .voice-view { padding-inline: .85rem; }
+  .voice-hero { align-items: flex-start; flex-direction: column; }
+  .voice-hero > div:last-child { width: 100%; }
+  .voice-dialog-backdrop { align-items: end; padding: 0; }
+  .voice-dialog { width: 100%; max-height: 92vh; border-radius: 1rem 1rem 0 0; }
+}
+
+/* Headings wear the serif; .font-display opts anything else in. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.learning-primary, .learning-secondary {
+  border-radius: .6rem;
+  padding: .65rem 1rem;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+.learning-primary { background: var(--accent); color: var(--accent-foreground); border: 1px solid var(--accent); }
+.learning-secondary { background: var(--surface); color: var(--foreground); border: 1px solid var(--border); }
+.learning-primary:hover, .learning-secondary:hover { opacity: .85; }
+.learning-primary:disabled, .learning-secondary:disabled { opacity: .45; cursor: wait; }
+.learning-primary:focus-visible, .learning-secondary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.series-cover { background: var(--surface-secondary); border-inline-start: 4px solid var(--accent); }
+.series-cover[data-kind="book"], .series-cover[data-kind="article"] { border-inline-start-color: var(--progress-fill); }
+.series-cover[data-kind="playlist"] { border-inline-start-color: var(--done); }
+
+/* One paper-and-bookmark treatment across library cards, daily learning, and
+   lesson lists. Isolate the decoration beneath the content and focus states. */
+.paper-surface { position: relative; isolation: isolate; }
+.paper-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--paper-artwork);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: .48;
+  pointer-events: none;
+}
+.paper-card .series-cover {
+  background: transparent;
+  padding-inline-end: 3.5rem;
+}
+.paper-card__body { padding-inline-end: 2.75rem; }
+
+/* Full lesson/series cards use the supplied paper as texture rather than a
+   stretched illustration. The bookmark is a stable UI detail, so it never
+   collides with the title when the card changes width. */
+.series-card {
+  min-height: 188px;
+  border-color: color-mix(in srgb, var(--progress-fill) 20%, var(--border));
+  box-shadow: 0 1px 2px rgb(24 38 61 / .05), 0 9px 24px rgb(24 38 61 / .055);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.series-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--progress-fill) 45%, var(--border));
+  box-shadow: 0 3px 7px rgb(24 38 61 / .08), 0 16px 32px rgb(24 38 61 / .09);
+}
+.series-card::before {
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / .34), transparent 52%),
+    var(--paper-artwork);
+  background-position: center, center 57%;
+  background-size: auto, 185% auto;
+  opacity: .3;
+  filter: saturate(.7) contrast(.92);
+}
+.series-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--progress-fill) 24%, transparent);
+  border-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+}
+.series-card > * { position: relative; z-index: 1; }
+.series-card__bookmark {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-end: 1.15rem;
+  display: grid;
+  width: 24px;
+  height: 44px;
+  padding-top: 9px;
+  place-items: start center;
+  z-index: 2;
+  background: linear-gradient(90deg, #182b47, #29466d 52%, #14253e);
+  color: #d9a334;
+  box-shadow: 0 3px 7px rgb(11 26 46 / .24);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  pointer-events: none;
+}
+.series-card__bookmark-mark { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .2)); }
+.series-card .series-card__header {
+  min-height: 58px;
+  padding: 13px 20px 10px;
+  padding-inline-end: 3.65rem;
+  border-inline-start-width: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--progress-fill) 18%, transparent);
+}
+.series-card--removable .series-card__header { padding-inline-start: 6rem; }
+.series-card__favorite {
+  inset-block-start: 15px;
+  inset-inline-start: 15px;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgb(24 38 61 / .08);
+}
+.series-card__remove {
+  inset-block-start: 14px;
+  inset-inline-start: 15px;
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 2px 6px rgb(24 38 61 / .08);
+}
+.series-card--removable .series-card__remove { inset-inline-start: 55px; }
+.series-card__icons { display: flex; align-items: center; gap: 8px; }
+.series-card__kind-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+.series-card .series-card__body {
+  padding: 17px 20px 18px;
+}
+.series-card__title {
+  color: var(--foreground);
+  font-size: 21px;
+  letter-spacing: -.01em;
+}
+.series-card__tag {
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-secondary) 78%, transparent);
+  padding: 2px 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.series-card__progress {
+  margin-top: auto;
+  border: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  padding: 9px 11px 10px;
+}
+.series-card__percent {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.paper-row::before {
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / .2)), var(--paper-artwork);
+  background-position: center, center 58%;
+  background-size: auto, 150% auto;
+  opacity: .14;
+}
+.paper-row .row-action { opacity: 0; }
+.paper-row:hover .row-action, .paper-row:focus-within .row-action { opacity: 1; }
+.paper-row .row-action--visible { opacity: 1; }
+[data-theme="dark"] .paper-card::before { opacity: .075; }
+[data-theme="dark"] .series-card::before { opacity: .055; filter: saturate(.5); }
+[data-theme="dark"] .series-card {
+  border-color: color-mix(in srgb, var(--progress-fill) 20%, var(--border));
+  box-shadow: 0 10px 26px rgb(0 0 0 / .2);
+}
+[data-theme="dark"] .series-card__bookmark {
+  background: linear-gradient(90deg, #101d30, #263e60 52%, #0e1a2b);
+  box-shadow: 0 3px 8px rgb(0 0 0 / .4);
+}
+[data-theme="dark"] .paper-row::before { opacity: .035; }
+
+/* Audio lessons use the same player controls, but trade the empty black video
+   canvas for a restrained waveform. The bars pause with the media and the
+   visualizer yields naturally when the user makes the audio player compact. */
+@keyframes audio-bar-pulse {
+  0%, 100% { transform: scaleY(.28); opacity: .45; }
+  45% { transform: scaleY(1); opacity: .95; }
+}
+.audio-visualizer {
+  background:
+    radial-gradient(circle at 50% 42%, rgb(211 164 66 / .14), transparent 30%),
+    linear-gradient(145deg, rgb(25 45 73 / .94), rgb(11 24 42 / .98));
+}
+.audio-visualizer__halo {
+  position: absolute;
+  width: min(44vw, 420px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(211 164 66 / .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgb(211 164 66 / .035), 0 0 0 76px rgb(211 164 66 / .02);
+}
+.audio-visualizer__bar {
+  transform-origin: center;
+  animation: audio-bar-pulse .95s ease-in-out infinite;
+}
+.audio-visualizer[data-playing="false"] .audio-visualizer__bar {
+  animation-play-state: paused;
+  transform: scaleY(.28);
+  opacity: .45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-visualizer__bar { animation: none; opacity: .65; }
+}
+
+/* Supplied study artwork: contain the imagery, keep copy on the app surface,
+   and adapt to the available pane width rather than the full window. */
+.illustrated-panel {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.illustrated-panel__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 208px;
+}
+.illustrated-panel__copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 28px 32px;
+  overflow-wrap: anywhere;
+}
+.continue-card .illustrated-panel__layout { min-height: 270px; }
+.illustrated-panel__art { position: relative; min-width: 0; }
+.illustrated-panel__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.illustrated-panel__art--study img { object-position: 73% 58%; }
+.illustrated-panel__art--journey img { object-position: 64% 58%; }
+.illustrated-panel__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, var(--surface), transparent 25%);
+  pointer-events: none;
+}
+.illustrated-panel--paper .illustrated-panel__copy {
+  padding: 32px clamp(28px, 5%, 64px);
+  padding-inline-end: 20%;
+}
+.illustrated-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: .56;
+  pointer-events: none;
+}
+[data-theme="dark"] .illustrated-panel__art img { opacity: .78; }
+[data-theme="dark"] .illustrated-paper { opacity: .09; }
+
+@container (max-width: 560px) {
+  .illustrated-panel__layout { grid-template-columns: minmax(0, 1fr); }
+  .illustrated-panel__copy { padding: 24px; }
+  .illustrated-panel__art { height: 156px; }
+  .illustrated-panel__art::after {
+    background: linear-gradient(to bottom, var(--surface), transparent 35%);
+  }
+}

@@ -1,0 +1,10 @@
+/* The font-pair toolbar writes data-fonts on <html>; headings follow it. */
+[data-fonts="heebo"] { --font-display: "Heebo", sans-serif; }
+[data-fonts="frank"] { --font-display: "Frank Ruhl Libre", "David Libre", serif; }
+[data-fonts="david"] { --font-display: "David Libre", "Frank Ruhl Libre", serif; }
+[data-fonts="noto"]  { --font-display: "Noto Serif Hebrew", serif; }
+[data-fonts="rubik"] { --font-display: "Rubik", "Heebo", sans-serif; }
+
+h1, h2, h3, .font-display { font-family: var(--font-display, var(--font-sans)); }
+
+.sb-show-main { background: var(--background); color: var(--foreground); }

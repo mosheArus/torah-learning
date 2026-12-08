@@ -1,0 +1,448 @@
+{
+  "index": {
+    "title": "Sha'arei Orah",
+    "categories": [
+      "Kabbalah",
+      "Other Kabbalah Works"
+    ],
+    "schema": {
+      "nodes": [
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "introduction"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Introduction",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "הקדמה",
+              "primary": true
+            }
+          ],
+          "key": "Introduction"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "first-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "First Gate, Tenth Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער הראשון - הספירה העשירית",
+              "primary": true
+            }
+          ],
+          "key": "First Gate, Tenth Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "second-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Second Gate, Ninth Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער השני - הספירה התשיעית",
+              "primary": true
+            }
+          ],
+          "key": "Second Gate, Ninth Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "third-gate"
+              ]
+            },
+            {
+              "term_slugs": [
+                "fourth-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Third and Fourth Gates, Seventh and Eight Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער השלישי והרביעי - הספירה השמינית והשביעית",
+              "primary": true
+            }
+          ],
+          "key": "Third and Fourth Gates, Seventh and Eight Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "fifth-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Fifth Gate, Sixth Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער החמישי - הספירה השישית",
+              "primary": true
+            }
+          ],
+          "key": "Fifth Gate, Sixth Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "sixth-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Sixth Gate, Fifth Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער השישי - הספירה החמישית",
+              "primary": true
+            }
+          ],
+          "key": "Sixth Gate, Fifth Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "seventh-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Seventh Gate, Fourth Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער השביעי - הספירה הרביעית",
+              "primary": true
+            }
+          ],
+          "key": "Seventh Gate, Fourth Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "eight-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Eight Gate, Third Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער השמיני - הספירה השלישית",
+              "primary": true
+            }
+          ],
+          "key": "Eight Gate, Third Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "ninth-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Ninth Gate, Second Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער התשיעי - הספירה השנייה",
+              "primary": true
+            }
+          ],
+          "key": "Ninth Gate, Second Sefirah"
+        },
+        {
+          "nodeType": "JaggedArrayNode",
+          "depth": 1,
+          "addressTypes": [
+            "Integer"
+          ],
+          "sectionNames": [
+            "Paragraph"
+          ],
+          "match_templates": [
+            {
+              "term_slugs": [
+                "tenth-gate"
+              ]
+            }
+          ],
+          "titles": [
+            {
+              "lang": "en",
+              "text": "Tenth Gate, First Sefirah",
+              "primary": true
+            },
+            {
+              "lang": "he",
+              "text": "השער העשירי - הספירה הראשונה",
+              "primary": true
+            }
+          ],
+          "key": "Tenth Gate, First Sefirah"
+        }
+      ],
+      "nodeType": "SchemaNode",
+      "match_templates": [
+        {
+          "term_slugs": [
+            "shaarei-orah"
+          ]
+        }
+      ],
+      "titles": [
+        {
+          "text": "Sha'are Orah",
+          "lang": "en"
+        },
+        {
+          "text": "Shaarei Orah",
+          "lang": "en"
+        },
+        {
+          "text": "שערי אורה",
+          "lang": "he",
+          "primary": true
+        },
+        {
+          "text": "Sha'arei Orah",
+          "lang": "en",
+          "primary": true
+        }
+      ],
+      "key": "Sha'arei Orah"
+    }
+  },
+  "shape": [
+    {
+      "isComplex": true,
+      "section": "Other Kabbalah Works",
+      "length": 10,
+      "chapters": [
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, הקדמה",
+          "title": "Sha'arei Orah, Introduction",
+          "length": 1,
+          "chapters": 25,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער הראשון - הספירה העשירית",
+          "title": "Sha'arei Orah, First Gate, Tenth Sefirah",
+          "length": 1,
+          "chapters": 239,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער השני - הספירה התשיעית",
+          "title": "Sha'arei Orah, Second Gate, Ninth Sefirah",
+          "length": 1,
+          "chapters": 221,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער השלישי והרביעי - הספירה השמינית והשביעית",
+          "title": "Sha'arei Orah, Third and Fourth Gates, Seventh and Eight Sefirah",
+          "length": 1,
+          "chapters": 123,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער החמישי - הספירה השישית",
+          "title": "Sha'arei Orah, Fifth Gate, Sixth Sefirah",
+          "length": 1,
+          "chapters": 392,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער השישי - הספירה החמישית",
+          "title": "Sha'arei Orah, Sixth Gate, Fifth Sefirah",
+          "length": 1,
+          "chapters": 158,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער השביעי - הספירה הרביעית",
+          "title": "Sha'arei Orah, Seventh Gate, Fourth Sefirah",
+          "length": 1,
+          "chapters": 60,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער השמיני - הספירה השלישית",
+          "title": "Sha'arei Orah, Eight Gate, Third Sefirah",
+          "length": 1,
+          "chapters": 151,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער התשיעי - הספירה השנייה",
+          "title": "Sha'arei Orah, Ninth Gate, Second Sefirah",
+          "length": 1,
+          "chapters": 95,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        },
+        {
+          "section": "Other Kabbalah Works",
+          "heTitle": "שערי אורה, השער העשירי - הספירה הראשונה",
+          "title": "Sha'arei Orah, Tenth Gate, First Sefirah",
+          "length": 1,
+          "chapters": 95,
+          "book": "Sha'arei Orah",
+          "heBook": "שערי אורה"
+        }
+      ],
+      "book": "Sha'arei Orah",
+      "heBook": "שערי אורה"
+    }
+  ]
+}

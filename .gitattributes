@@ -1,0 +1,2 @@
+# Same line endings on macOS and Windows; shell scripts must stay LF
+* text=auto eol=lf

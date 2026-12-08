@@ -1,0 +1,19 @@
+{
+  "name": "server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "predev": "node ../../scripts/free-port.mjs",
+    "prestart": "node ../../scripts/free-port.mjs",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@hebcal/core": "6.9.2",
+    "@hebcal/learning": "6.11.2",
+    "express": "^4.21.2"
+  }
+}
